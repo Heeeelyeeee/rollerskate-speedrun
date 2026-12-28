@@ -1,0 +1,19 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/test/test_env.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/player/skater.tscn" id="2"]
+[ext_resource type="Script" path="res://scripts/test/autopilot_grind.gd" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/level/props/rail_straight.tscn" id="4"]
+
+[node name="TestGrind" type="Node3D"]
+
+[node name="TestEnv" parent="." instance=ExtResource("1")]
+
+[node name="Skater" parent="." instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="Autopilot" type="Node" parent="."]
+script = ExtResource("3")
+
+[node name="RailStraight" parent="." instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
